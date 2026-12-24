@@ -147,7 +147,7 @@
     "step": {
       "init": {
         "title": "{home}: what {company} may see",
-        "description": "Tick what {company} may see. Nothing is ticked for you, and what is not ticked is never sent.\n\nNot in the list, because they are never sent: camera pictures, locks, doors and windows, movement, alarm systems, scripts and Philips Hue.",
+        "description": "Tick what {company} may see. What is not ticked is never sent.\n\nNot in the list, because they are never sent: camera pictures, locks, doors and windows, movement, alarm systems, scripts and Philips Hue.",
         "sections": {
           "water": {
             "name": "Leak sensors",

@@ -191,6 +191,29 @@ async def test_ticked_and_gone(connected: Stage) -> None:
     assert stage.key("porch") in stage.entry.options["switch"]
 
 
+async def test_long_list_starts_folded(
+    stage: Stage, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Short lists are open at once, a long one is folded until it has a tick."""
+    monkeypatch.setattr(config_flow, "SHORT_LIST", 2)
+    flow = await stage.start_flow()
+    form = {"code": stage.app.make_code(), "address": stage.app.address}
+    result = await stage.fill_in(flow["flow_id"], form)
+    folded = {
+        str(kind)
+        for kind, part in result["data_schema"].schema.items()
+        if part.options["collapsed"]
+    }
+    assert folded == {kind for kind, things in SEE.items() if len(things) > 2}
+    assert folded
+    see = {"light": ["porch"], "water": ["kitchen_leak"]}
+    await stage.connect(see=see, switch={"light": ["porch"]})
+    result = await stage.hass.config_entries.options.async_init(stage.entry.entry_id)
+    lists = result["data_schema"].schema
+    assert not lists["light"].options["collapsed"]
+    assert not lists["water"].options["collapsed"]
+
+
 def test_limits_make_sense() -> None:
     """What is filled in at first is within what can be set."""
     for lowest, highest, low, high in config_flow.LIMITS.values():

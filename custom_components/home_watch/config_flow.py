@@ -64,6 +64,9 @@ _LOGGER = logging.getLogger(__name__)
 
 TICKED = "devices"
 
+# A longer list starts folded, unless something on it is ticked.
+SHORT_LIST = 10
+
 # Lowest and highest limit somebody can set, and what is filled in at first.
 LIMITS = {
     UnitOfTemperature.FAHRENHEIT: (45, 95, 60, 85),
@@ -111,7 +114,7 @@ class TickLists:
             ticked = [key for key, old in old_see.items() if old == kind]
             fields[vol.Required(kind)] = section(
                 vol.Schema({vol.Optional(TICKED, default=ticked): _tick_list(options)}),
-                {"collapsed": not ticked},
+                {"collapsed": not ticked and len(options) > SHORT_LIST},
             )
         return vol.Schema(fields)
 
