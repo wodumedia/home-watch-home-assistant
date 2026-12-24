@@ -1,0 +1,11 @@
+{
+  "domain": "made_up_house",
+  "name": "Made-up house",
+  "codeowners": ["@wodumedia"],
+  "config_flow": true,
+  "documentation": "https://github.com/wodumedia/home-watch-home-assistant",
+  "integration_type": "hub",
+  "iot_class": "calculated",
+  "requirements": [],
+  "version": "1.0.0"
+}

@@ -1,0 +1,37 @@
+[project]
+name = "home-watch-home-assistant"
+version = "1.0.0"
+description = "Home Watch add-on for Home Assistant, and a made-up house to test it with"
+requires-python = ">=3.14.2"
+license = "MIT"
+
+[dependency-groups]
+test = [
+    "homeassistant==2026.12.3",
+    "pytest-homeassistant==2026.12.3",
+    "ruff==0.17.8",
+    # Home Assistant fetches these itself when a house has a camera. Tests may not.
+    "av",
+    "numpy",
+    "PyTurboJPEG",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-p no:respx"
+pythonpath = [".", "made_up_house"]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["ASYNC", "B", "BLE", "C4", "D", "E", "F", "I", "PL", "RUF", "SIM", "T20", "TRY", "UP", "W"]
+ignore = ["D203", "D213", "E501", "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR2004", "TRY003", "TRY300", "TRY301", "TRY400"]
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+combine-as-imports = true
+split-on-trailing-comma = false
+known-first-party = ["custom_components"]

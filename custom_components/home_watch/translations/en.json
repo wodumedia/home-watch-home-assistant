@@ -1,0 +1,279 @@
+{
+  "title": "Home Watch",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect this house",
+        "description": "Type the code you got from the company that looks after the home. It is good for 10 minutes and for one house.",
+        "data": {
+          "code": "Code",
+          "address": "Address of the app"
+        },
+        "data_description": {
+          "code": "8 letters and numbers, for example ABCD-EFGH.",
+          "address": "Leave this as it is, unless the company gave you another one."
+        }
+      },
+      "see": {
+        "title": "{home}: what {company} may see",
+        "description": "Tick what {company} may see. Nothing is ticked for you, and what is not ticked is never sent.\n\nNot in the list, because they are never sent: camera pictures, locks, doors and windows, movement, alarm systems, scripts and Philips Hue.",
+        "sections": {
+          "water": {
+            "name": "Leak sensors",
+            "data": {
+              "devices": "May be seen"
+            },
+            "description": "Wet or dry."
+          },
+          "valve": {
+            "name": "Water valves",
+            "data": {
+              "devices": "May be seen"
+            },
+            "description": "Open or closed."
+          },
+          "humidity": {
+            "name": "Humidity",
+            "data": {
+              "devices": "May be seen"
+            }
+          },
+          "temperature": {
+            "name": "Temperature",
+            "data": {
+              "devices": "May be seen"
+            }
+          },
+          "thermostat": {
+            "name": "Thermostats",
+            "data": {
+              "devices": "May be seen"
+            },
+            "description": "Temperature, humidity, and what they are set to."
+          },
+          "power": {
+            "name": "Power",
+            "data": {
+              "devices": "May be seen"
+            },
+            "description": "Whether there is power."
+          },
+          "connection": {
+            "name": "Connections",
+            "data": {
+              "devices": "May be seen"
+            },
+            "description": "Whether something is online, for example the internet box."
+          },
+          "garage": {
+            "name": "Garage doors",
+            "data": {
+              "devices": "May be seen"
+            },
+            "description": "Open or closed. The company can never move them."
+          },
+          "gate": {
+            "name": "Gates",
+            "data": {
+              "devices": "May be seen"
+            },
+            "description": "Open or closed. The company can never move them."
+          },
+          "light": {
+            "name": "Lights",
+            "data": {
+              "devices": "May be seen"
+            },
+            "description": "On or off."
+          },
+          "shade": {
+            "name": "Shades and blinds",
+            "data": {
+              "devices": "May be seen"
+            },
+            "description": "Open or closed. The company cannot move them."
+          },
+          "camera": {
+            "name": "Cameras",
+            "data": {
+              "devices": "May be seen"
+            },
+            "description": "Only whether they work. Never a picture."
+          },
+          "battery": {
+            "name": "Batteries",
+            "data": {
+              "devices": "May be seen"
+            }
+          }
+        }
+      },
+      "switch": {
+        "title": "What {company} may switch",
+        "description": "Tick only what {company} should be able to do from a distance. They can never open the water, and never move a garage door, a gate, a lock or an alarm.",
+        "data": {
+          "light": "Lights: on and off",
+          "thermostat": "Thermostats: set the temperature",
+          "valve": "Water valves: close, never open",
+          "low": "Lowest temperature they may set",
+          "high": "Highest temperature they may set"
+        },
+        "data_description": {
+          "low": "This house refuses anything lower.",
+          "high": "This house refuses anything higher."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The app cannot be reached. Check the internet connection and try again.",
+      "code_refused": "This code does not work. It may be wrong, used or more than 10 minutes old. Ask the company for a new one.",
+      "invalid_address": "This is not an address the app can have. It starts with https://",
+      "invalid_code": "A code has 8 letters and numbers.",
+      "old_addon": "This add-on is too old for the app. Update it first.",
+      "old_home_assistant": "This Home Assistant is too old for the app. Update it first.",
+      "slow_down": "Too many tries. Wait 10 minutes.",
+      "nothing_ticked": "Tick at least one device.",
+      "too_many": "At most 300 devices can be ticked.",
+      "limits": "The lowest temperature has to be below the highest."
+    },
+    "abort": {
+      "already_configured": "This house is connected already.",
+      "nothing_to_see": "This Home Assistant has nothing that the company could see. Add a device first, then ask for a new code.",
+      "old_home_assistant": "Update Home Assistant to {minimum} or newer first. Older versions have a known security hole.",
+      "single_instance_allowed": "This Home Assistant is connected already. Remove that connection first."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "{home}: what {company} may see",
+        "description": "Tick what {company} may see. Nothing is ticked for you, and what is not ticked is never sent.\n\nNot in the list, because they are never sent: camera pictures, locks, doors and windows, movement, alarm systems, scripts and Philips Hue.",
+        "sections": {
+          "water": {
+            "name": "Leak sensors",
+            "data": {
+              "devices": "May be seen"
+            },
+            "description": "Wet or dry."
+          },
+          "valve": {
+            "name": "Water valves",
+            "data": {
+              "devices": "May be seen"
+            },
+            "description": "Open or closed."
+          },
+          "humidity": {
+            "name": "Humidity",
+            "data": {
+              "devices": "May be seen"
+            }
+          },
+          "temperature": {
+            "name": "Temperature",
+            "data": {
+              "devices": "May be seen"
+            }
+          },
+          "thermostat": {
+            "name": "Thermostats",
+            "data": {
+              "devices": "May be seen"
+            },
+            "description": "Temperature, humidity, and what they are set to."
+          },
+          "power": {
+            "name": "Power",
+            "data": {
+              "devices": "May be seen"
+            },
+            "description": "Whether there is power."
+          },
+          "connection": {
+            "name": "Connections",
+            "data": {
+              "devices": "May be seen"
+            },
+            "description": "Whether something is online, for example the internet box."
+          },
+          "garage": {
+            "name": "Garage doors",
+            "data": {
+              "devices": "May be seen"
+            },
+            "description": "Open or closed. The company can never move them."
+          },
+          "gate": {
+            "name": "Gates",
+            "data": {
+              "devices": "May be seen"
+            },
+            "description": "Open or closed. The company can never move them."
+          },
+          "light": {
+            "name": "Lights",
+            "data": {
+              "devices": "May be seen"
+            },
+            "description": "On or off."
+          },
+          "shade": {
+            "name": "Shades and blinds",
+            "data": {
+              "devices": "May be seen"
+            },
+            "description": "Open or closed. The company cannot move them."
+          },
+          "camera": {
+            "name": "Cameras",
+            "data": {
+              "devices": "May be seen"
+            },
+            "description": "Only whether they work. Never a picture."
+          },
+          "battery": {
+            "name": "Batteries",
+            "data": {
+              "devices": "May be seen"
+            }
+          }
+        }
+      },
+      "switch": {
+        "title": "What {company} may switch",
+        "description": "Tick only what {company} should be able to do from a distance. They can never open the water, and never move a garage door, a gate, a lock or an alarm.",
+        "data": {
+          "light": "Lights: on and off",
+          "thermostat": "Thermostats: set the temperature",
+          "valve": "Water valves: close, never open",
+          "low": "Lowest temperature they may set",
+          "high": "Highest temperature they may set"
+        },
+        "data_description": {
+          "low": "This house refuses anything lower.",
+          "high": "This house refuses anything higher."
+        }
+      }
+    },
+    "error": {
+      "nothing_ticked": "Tick at least one device.",
+      "too_many": "At most 300 devices can be ticked.",
+      "limits": "The lowest temperature has to be below the highest."
+    }
+  },
+  "exceptions": {
+    "old_home_assistant": {
+      "message": "Update Home Assistant to {minimum} or newer. Older versions have a known security hole."
+    }
+  },
+  "issues": {
+    "not_known": {
+      "title": "The Home Watch app does not accept this house",
+      "description": "The app answered: {reason}.\n\nNothing was deleted, and this house tries again every hour. Ask the company that looks after the home. If the connection was ended on purpose, remove Home Watch under Settings > Devices & services."
+    },
+    "too_old": {
+      "title": "Home Watch needs an update",
+      "description": "The app answered: {reason}.\n\nUpdate the Home Watch add-on and Home Assistant. Until then nothing reaches the company that looks after the home."
+    }
+  }
+}

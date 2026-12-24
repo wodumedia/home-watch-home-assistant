@@ -111,7 +111,7 @@ def is_public_key(text: Any) -> bool:
     """Tell whether this can be a public key."""
     try:
         Ed25519PublicKey.from_public_bytes(decode(text))
-    except (TypeError, ValueError):
+    except TypeError, ValueError:
         return False
     return True
 
@@ -139,7 +139,7 @@ def request_text(path: str, house: str, time: int, once: str, body: bytes) -> by
     return "\n".join(lines).encode()
 
 
-def signed_headers(
+def signed_headers(  # noqa: PLR0917
     private_key: str, path: str, house: str, time: int, once: str, body: bytes
 ) -> dict[str, str]:
     """Return the headers of a request."""
