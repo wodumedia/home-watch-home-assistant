@@ -1,0 +1,118 @@
+{
+  "about": "Examples for PROTOCOL.md. The keys are public: never use them.",
+  "house_key": {
+    "private": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+    "public": "A6EHv_POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg"
+  },
+  "app_key": {
+    "id": "k1",
+    "private": "ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj8",
+    "public": "Kay64UG8yvCyLhqU000LxzYeUm0L_hLIl5S8kyKWbdc"
+  },
+  "house": "h_example_0001",
+  "requests": [
+    {
+      "path": "/houses/v1/pair",
+      "body": "{\"code\":\"ABCDEFGH\",\"public_key\":\"A6EHv_POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg\",\"addon\":\"1.0.0\",\"home_assistant\":\"2026.12.3\"}",
+      "headers": {
+        "Content-Type": "application/json",
+        "Home-Watch-Version": "1",
+        "Home-Watch-House": "-",
+        "Home-Watch-Time": "1798124645123",
+        "Home-Watch-Once": "AQEBAQEBAQEBAQEBAQEBAQ",
+        "Home-Watch-Signature": "D0Gi7IWQfpFWvN26WHdyGOI0Y96Y8l3kaxNpt2G09vzDeOdczwOSYDkZR6sTfURo3uvxcFPv86iVTODWREQZCw"
+      },
+      "signed_text": "HW1-request\nPOST\n/houses/v1/pair\n-\n1798124645123\nAQEBAQEBAQEBAQEBAQEBAQ\nc7a1deeb7f87262c2a1fbb1871f589738d0800a792580c5517bcf9697650605a"
+    },
+    {
+      "path": "/houses/v1/alive",
+      "body": "{\"waiting\":0,\"oldest\":null}",
+      "headers": {
+        "Content-Type": "application/json",
+        "Home-Watch-Version": "1",
+        "Home-Watch-House": "h_example_0001",
+        "Home-Watch-Time": "1798124645123",
+        "Home-Watch-Once": "AgICAgICAgICAgICAgICAg",
+        "Home-Watch-Signature": "S4sqVF6z51BGmuzQKCn_roHymy44TjestkonxVWcFAlNeV0YMUf29I_xOB6K4CzHTS0k0Rp1OevPKQgPDMh1Bg"
+      },
+      "signed_text": "HW1-request\nPOST\n/houses/v1/alive\nh_example_0001\n1798124645123\nAgICAgICAgICAgICAgICAg\nfe229ef16db5f36785b738458d6a226de7ac7262457b20064e065a86a4f6bcfc"
+    },
+    {
+      "path": "/houses/v1/events",
+      "body": "{\"events\":[{\"seq\":1043,\"kind\":\"reading\",\"at\":1798124645123,\"device\":\"d1\",\"answers\":true,\"value\":{\"degrees\":76.5,\"unit\":\"°F\"}}],\"lost\":0}",
+      "headers": {
+        "Content-Type": "application/json",
+        "Home-Watch-Version": "1",
+        "Home-Watch-House": "h_example_0001",
+        "Home-Watch-Time": "1798124645123",
+        "Home-Watch-Once": "AwMDAwMDAwMDAwMDAwMDAw",
+        "Home-Watch-Signature": "yPS-Pg3QPz55tstlbxSc-ot5Jw9OyMG9Gme_mQ9oNLjK2fJkReFfULPNhyhUCfXxIMjMH5nAcPzkn1kQ6WxXCQ"
+      },
+      "signed_text": "HW1-request\nPOST\n/houses/v1/events\nh_example_0001\n1798124645123\nAwMDAwMDAwMDAwMDAwMDAw\n6dffb9e6160655057d27bb3e2d21081b36c4150aa8993db4df5913ec8eff119e"
+    }
+  ],
+  "commands": [
+    {
+      "content": {
+        "house": "h_example_0001",
+        "line": "QEFCQ0RFRkdISUpLTE1OTw",
+        "number": 17,
+        "issued": 1798124645123,
+        "kind": "light",
+        "device": "d2",
+        "on": false
+      },
+      "envelope": {
+        "key": "k1",
+        "payload": "eyJob3VzZSI6ImhfZXhhbXBsZV8wMDAxIiwibGluZSI6IlFFRkNRMFJGUmtkSVNVcExURTFPVHciLCJudW1iZXIiOjE3LCJpc3N1ZWQiOjE3OTgxMjQ2NDUxMjMsImtpbmQiOiJsaWdodCIsImRldmljZSI6ImQyIiwib24iOmZhbHNlfQ",
+        "signature": "34e6xL12VrFz6siWiJZeLom4XTfc69e7V4tfor5YIyBnCdu9GGqUHCqR43FiAIJBOQhuYNcaiUJqxAg7HjpvDQ"
+      }
+    },
+    {
+      "content": {
+        "house": "h_example_0001",
+        "line": "QEFCQ0RFRkdISUpLTE1OTw",
+        "number": 18,
+        "issued": 1798124645123,
+        "kind": "thermostat",
+        "device": "d3",
+        "unit": "°F",
+        "target": 78
+      },
+      "envelope": {
+        "key": "k1",
+        "payload": "eyJob3VzZSI6ImhfZXhhbXBsZV8wMDAxIiwibGluZSI6IlFFRkNRMFJGUmtkSVNVcExURTFPVHciLCJudW1iZXIiOjE4LCJpc3N1ZWQiOjE3OTgxMjQ2NDUxMjMsImtpbmQiOiJ0aGVybW9zdGF0IiwiZGV2aWNlIjoiZDMiLCJ1bml0IjoiwrBGIiwidGFyZ2V0Ijo3OH0",
+        "signature": "d9OQwCpnQ5jAfUhBtWvWAejy5MgVVxiuUVCfLXa0OCFNdtu49Ha35CwRvLxrY3-v3pJ7w40qU4Wa561kCTnqDA"
+      }
+    },
+    {
+      "content": {
+        "house": "h_example_0001",
+        "line": "QEFCQ0RFRkdISUpLTE1OTw",
+        "number": 19,
+        "issued": 1798124645123,
+        "kind": "close_water",
+        "device": "d4"
+      },
+      "envelope": {
+        "key": "k1",
+        "payload": "eyJob3VzZSI6ImhfZXhhbXBsZV8wMDAxIiwibGluZSI6IlFFRkNRMFJGUmtkSVNVcExURTFPVHciLCJudW1iZXIiOjE5LCJpc3N1ZWQiOjE3OTgxMjQ2NDUxMjMsImtpbmQiOiJjbG9zZV93YXRlciIsImRldmljZSI6ImQ0In0",
+        "signature": "sKLsqYB28ysbe-qh5U8x-6A7yL_tVc-lJK6dkLrv3EOr0iPh6hNRKPEyeZqKFZV-CMTVzAucNjpPyoQw5XlBDg"
+      }
+    },
+    {
+      "content": {
+        "house": "h_example_0001",
+        "line": "QEFCQ0RFRkdISUpLTE1OTw",
+        "number": 20,
+        "issued": 1798124645123,
+        "kind": "end"
+      },
+      "envelope": {
+        "key": "k1",
+        "payload": "eyJob3VzZSI6ImhfZXhhbXBsZV8wMDAxIiwibGluZSI6IlFFRkNRMFJGUmtkSVNVcExURTFPVHciLCJudW1iZXIiOjIwLCJpc3N1ZWQiOjE3OTgxMjQ2NDUxMjMsImtpbmQiOiJlbmQifQ",
+        "signature": "hOC9YDi0647dLuaGzFNUwrxQRwk93dEKXSr_KAarWW8f3ztRI5kFl6avEGRJFiz5xaBZv3A9Jr7JZ4TxIf9JCA"
+      }
+    }
+  ]
+}
