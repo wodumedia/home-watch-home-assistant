@@ -39,7 +39,7 @@ class MadeUpThermostat(MadeUpEntity, ClimateEntity):
         ClimateEntityFeature.TARGET_TEMPERATURE
         | ClimateEntityFeature.TARGET_TEMPERATURE_RANGE
     )
-    _attr_temperature_unit = UnitOfTemperature.FAHRENHEIT
+    _attr_native_temperature_unit = UnitOfTemperature.FAHRENHEIT
 
     @property
     def hvac_mode(self) -> HVACMode:
@@ -53,7 +53,7 @@ class MadeUpThermostat(MadeUpEntity, ClimateEntity):
         return HVACAction.OFF if off else HVACAction.IDLE
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         """Return what it measures."""
         return self.thing.shown["current"]
 
@@ -63,17 +63,17 @@ class MadeUpThermostat(MadeUpEntity, ClimateEntity):
         return self.thing.shown["humidity"]
 
     @property
-    def target_temperature(self) -> float | None:
+    def native_target_temperature(self) -> float | None:
         """Return what it is set to."""
         return self.thing.shown["target"]
 
     @property
-    def target_temperature_low(self) -> float | None:
+    def native_target_temperature_low(self) -> float | None:
         """Return the lower end, when it has two."""
         return self.thing.shown["low"]
 
     @property
-    def target_temperature_high(self) -> float | None:
+    def native_target_temperature_high(self) -> float | None:
         """Return the upper end, when it has two."""
         return self.thing.shown["high"]
 

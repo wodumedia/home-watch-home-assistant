@@ -137,7 +137,7 @@ Anything else gets `{"error": "<word>", "now": <time>}`:
 - `part_of` is the same for all readings of one physical thing: leak, temperature and battery of one sensor.
 - `room`, `part_of`, `part_of_name`, `maker`, `model` can be `null`.
 - `answers: false` means Home Assistant gets nothing from the device. `value` is then `null`; the app shows its last
-  value with its age.
+  value with its age. The same when Home Assistant only assumes the state, because the device never reports back.
 - `since` is when `value` or `answers` last changed, as far as Home Assistant knows. A restart of Home Assistant can make it
   too late, never too early. If the app already has the same state with an earlier `since`, it keeps the earlier one.
 - `may_switch: true`: the app may send commands for it. `limits` is `null` when no thermostat may be switched.
@@ -186,6 +186,8 @@ this list and are never sent.
 **Without internet** the house keeps events for up to **7 days** and at most 50,000. `lost` says how many it had to
 drop since the last request that got through.
 
+`lost` counts once: when a request brings no `seq` that is new to the app, the app ignores its `lost` too.
+
 **After an outage** the house sends `now` first, then the waiting events. An event sent more than 2 minutes after it
 happened has `"late": true`.
 
@@ -195,6 +197,16 @@ happened has `"late": true`.
 **The app's restore.** If `accepted_to` is higher than any `seq` the house ever used (Home Assistant was put back from
 an older backup), the house continues above it and renumbers what is waiting. If it is lower (the app was put back), the
 house just goes on: gaps are allowed.
+
+**The sign of life**, `alive`, goes out every minute, also when nothing happens:
+
+```json
+{"waiting": 0, "oldest": null, "running_since": 1798120000000}
+```
+
+- `waiting` is how many events still wait in the house, `oldest` the time of the first of them, or `null`.
+- `running_since` is when the add-on started. A new value means that Home Assistant was restarted, or that the power was gone.
+- Every correctly signed request is a sign of life, not only this one.
 
 ## 7. Commands: `line`
 
@@ -230,7 +242,7 @@ person presses, not when it hands the command over. Inside `payload`:
 | `kind` | Extra fields | What the house does |
 |---|---|---|
 | `light` | `device`, `on` | on or off, nothing else |
-| `thermostat` | `device`, `unit`, and `target`, or `low` and `high` when the mode is `heat_cool` | sets the temperature. It never changes the mode |
+| `thermostat` | `device`, `unit`, and `target`, or `low` and `high` when the thermostat reports those two instead of a target | sets the temperature. It never changes the mode |
 | `close_water` | `device` | closes the valve. **There is no command to open it** |
 | `end` | none | ends the connection (section 9) |
 
@@ -272,6 +284,10 @@ What became of it comes back as events with `kind: "result"`:
 The house measures the difference between its clock and the app's when it opens a line: `now` in the answer against the
 middle of the time the answer took. It keeps that difference for the whole line and counts on with a clock that does
 not jump. All times it sends and all ages it checks are corrected with it.
+
+A clock that does not jump stands still while a computer sleeps, so an old command could look fresh when it wakes. When the
+house notices that its two clocks have moved more than 2 seconds apart (it slept, or somebody set its clock), it refuses
+what it was just handed with the reason `line`, closes the line and opens a new one.
 
 So a command cannot be made younger later: a line that was opened with a wrong time refuses real commands, as too old or
 as coming from the future.

@@ -37,6 +37,7 @@ FAULTS = {
     "stuck": "stuck",
     "slow": "slow",
     "refuse": "refusing",
+    "guess": "guessing",
     "back": None,
 }
 HAPPENINGS = {

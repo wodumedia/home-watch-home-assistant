@@ -16,7 +16,7 @@ from homeassistant.core import (
 )
 from homeassistant.helpers.event import async_track_state_change_event
 
-from .catalog import kind_of, may_be_switched, read
+from .catalog import kind_of, may_be_switched, only_assumed, read
 from .const import EVENT_COMMAND
 from .protocol import Command, RefusedCommand
 
@@ -120,11 +120,7 @@ async def carry_out(hass: HomeAssistant, action: Action) -> str:
     confirmed = asyncio.Event()
 
     def is_done(state: State | None) -> bool:
-        return (
-            state is not None
-            and not state.attributes.get("assumed_state")
-            and action.done(state)
-        )
+        return state is not None and not only_assumed(state) and action.done(state)
 
     @callback
     def changed(event: Event[EventStateChangedData]) -> None:

@@ -35,6 +35,11 @@ class MadeUpEntity(Entity):
         """Return whether it answers."""
         return self.thing.answers
 
+    @property
+    def assumed_state(self) -> bool:
+        """Return whether Home Assistant only guesses."""
+        return self.thing.fault == "guessing"
+
     async def async_added_to_hass(self) -> None:
         """Report changes from now on."""
         self.thing.tell = self.async_write_ha_state

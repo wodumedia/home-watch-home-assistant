@@ -1,7 +1,7 @@
 """What stands in the made-up house. Nothing here exists.
 
 A thing has a real state and a state it reports. They are the same until
-somebody makes it silent, stuck or lying.
+somebody makes it silent, stuck, lying or guessing.
 """
 
 from collections.abc import Callable
@@ -99,18 +99,18 @@ class MadeUpHouse:
         """Let something really happen."""
         thing = self.things[key]
         thing.state.update(change)
-        if thing.fault not in ("silent", "stuck", "lying"):
+        if thing.fault not in ("silent", "stuck", "lying", "guessing"):
             self._show(thing, thing.state)
         if thing.device_class == "moisture" and change.get("on"):
             valve = self.things["water"]
-            if self.valve_closes_itself and valve.fault != "stuck":
+            if self.valve_closes_itself and valve.fault not in ("stuck", "guessing"):
                 valve.state["position"] = "closed"
                 if valve.answers:
                     self._show(valve, valve.state)
 
     @callback
     def fail(self, key: str, fault: str | None) -> None:
-        """Make something silent, stuck, lying, slow, refusing, or well again."""
+        """Give something a fault, or make it well again."""
         thing = self.things[key]
         thing.fault = fault
         if fault is None:
@@ -132,7 +132,7 @@ class MadeUpHouse:
                 return
             case "refusing":
                 raise HomeAssistantError(f"{thing.device} refused")
-            case "lying":
+            case "lying" | "guessing":
                 self._show(thing, change)
                 return
         moving = {"open": "opening", "closed": "closing"}.get(change.get("position"))

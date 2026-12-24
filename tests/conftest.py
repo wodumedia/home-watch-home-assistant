@@ -19,31 +19,8 @@ from custom_components.home_watch.catalog import device_id
 from custom_components.home_watch.const import DOMAIN
 from custom_components.home_watch.house import House
 from made_up_house.stand_in_app import HouseRecord, StandInApp
+from made_up_house.ticks import SEE, SWITCH
 
-# Everything the first list offers, by kind.
-SEE = {
-    "water": ["kitchen_leak", "heater_leak", "laundry_leak"],
-    "valve": ["water"],
-    "humidity": ["bedroom_humidity", "closet_humidity"],
-    "temperature": ["bedroom_temperature"],
-    "thermostat": ["hallway", "upstairs"],
-    "power": ["power"],
-    "connection": ["internet"],
-    "garage": ["garage"],
-    "gate": ["gate"],
-    "light": ["porch", "living", "garden"],
-    "shade": ["shade"],
-    "camera": ["driveway"],
-    "battery": ["kitchen_battery", "heater_battery"],
-}
-# The garden light can be seen, and not switched.
-SWITCH = {
-    "light": ["porch", "living"],
-    "thermostat": ["hallway", "upstairs"],
-    "valve": ["water"],
-    "low": 60,
-    "high": 82,
-}
 NEVER = ["front_lock", "alarm", "smoke", "front_door", "movement", "plug", "hue_lamp"]
 
 

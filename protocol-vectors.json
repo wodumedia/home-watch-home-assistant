@@ -26,16 +26,16 @@
     },
     {
       "path": "/houses/v1/alive",
-      "body": "{\"waiting\":0,\"oldest\":null}",
+      "body": "{\"waiting\":0,\"oldest\":null,\"running_since\":1798124585123}",
       "headers": {
         "Content-Type": "application/json",
         "Home-Watch-Version": "1",
         "Home-Watch-House": "h_example_0001",
         "Home-Watch-Time": "1798124645123",
         "Home-Watch-Once": "AgICAgICAgICAgICAgICAg",
-        "Home-Watch-Signature": "S4sqVF6z51BGmuzQKCn_roHymy44TjestkonxVWcFAlNeV0YMUf29I_xOB6K4CzHTS0k0Rp1OevPKQgPDMh1Bg"
+        "Home-Watch-Signature": "6lA1B57YF1TEl3Zi30Lou3ftCqFFoGOEtygfcU9Vzj7EL7dIw5q_9yka3k7YlTfGSmrXsIe5re7NH47VHE_7AA"
       },
-      "signed_text": "HW1-request\nPOST\n/houses/v1/alive\nh_example_0001\n1798124645123\nAgICAgICAgICAgICAgICAg\nfe229ef16db5f36785b738458d6a226de7ac7262457b20064e065a86a4f6bcfc"
+      "signed_text": "HW1-request\nPOST\n/houses/v1/alive\nh_example_0001\n1798124645123\nAgICAgICAgICAgICAgICAg\n436015f1b528d11a16e382b8d5330615154d7788a365df15196cfc3314e802a8"
     },
     {
       "path": "/houses/v1/events",

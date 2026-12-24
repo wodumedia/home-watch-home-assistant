@@ -1,0 +1,29 @@
+#!/bin/sh
+# The made-up house: a real Home Assistant with invented devices.
+#   ./made-up-house start    start it (the first time this fetches what it needs)
+#   ./made-up-house help     everything it can do
+#   ./made-up-house test     run the tests; what follows goes to pytest
+set -eu
+here=$(cd "$(dirname "$0")" && pwd)
+place="$here/.made-up-house/venv"
+version=$(sed -n 's/.*"homeassistant==\([0-9.]*\)".*/\1/p' "$here/pyproject.toml")
+
+if [ "$(cat "$place/.ready" 2>/dev/null)" != "$(cksum < "$here/pyproject.toml")" ]; then
+  if ! command -v uv >/dev/null; then
+    echo "This needs uv: https://docs.astral.sh/uv/getting-started/installation/" >&2
+    exit 1
+  fi
+  echo "Fetching Home Assistant $version. This takes a minute."
+  uv venv --quiet --clear --python 3.14 "$place"
+  # The exact versions Home Assistant itself was tested with.
+  VIRTUAL_ENV="$place" uv pip install --quiet --group "$here/pyproject.toml:test" \
+    --constraint "https://raw.githubusercontent.com/home-assistant/core/$version/homeassistant/package_constraints.txt"
+  cksum < "$here/pyproject.toml" > "$place/.ready"
+fi
+
+if [ "${1:-}" = "test" ]; then
+  shift
+  cd "$here"
+  exec "$place/bin/python" -m pytest "$@"
+fi
+exec "$place/bin/python" "$here/made_up_house/play.py" "$@"

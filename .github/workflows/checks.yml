@@ -1,0 +1,52 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  hassfest:
+    name: Home Assistant's own check (hassfest)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: home-assistant/actions/hassfest@master
+
+  hacs:
+    name: Marketplace check (HACS)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: hacs/action@main
+        with:
+          category: integration
+
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Get Home Assistant
+        run: ./made-up-house help
+      - name: Style
+        run: |
+          .made-up-house/venv/bin/ruff check .
+          .made-up-house/venv/bin/ruff format --check .
+      - name: Everything that can go wrong
+        run: ./made-up-house test -n auto -q
+      - name: The examples in the contract, read by another language
+        run: node tools/check-vectors.mjs

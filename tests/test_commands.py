@@ -72,6 +72,7 @@ async def test_close_the_water(connected: Stage) -> None:
         ("refuse", ["taken", "failed"]),
         ("slow", ["taken", "done"]),
         ("silent", ["not_answering"]),
+        ("guess", ["not_answering"]),
     ],
 )
 async def test_valve_in_trouble(
@@ -84,6 +85,20 @@ async def test_valve_in_trouble(
     await connected.settle()
     await connected.pass_time(65)
     assert connected.results(number) == outcome
+
+
+async def test_valve_stops_reporting_halfway(connected: Stage) -> None:
+    """Home Assistant assuming "closed" is not the valve saying so."""
+    number = await connected.press("close_water", "water")
+    await connected.until(lambda: connected.results(number) == ["taken"])
+    await connected.do("guess", "water")
+    valve = connected.hass.config_entries.async_entries("made_up_house")[0]
+    valve.runtime_data.happen("water", {"position": "open"})
+    connected.hass.states.async_set(
+        connected.entity("water"), "closed", {"assumed_state": True}
+    )
+    await connected.pass_time(65)
+    assert connected.results(number) == ["taken", "not_confirmed"]
 
 
 async def test_not_ticked_for_switching(connected: Stage) -> None:

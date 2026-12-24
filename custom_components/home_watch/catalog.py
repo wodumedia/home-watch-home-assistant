@@ -161,6 +161,14 @@ def kind_of(hass: HomeAssistant, entity_id: str) -> str | None:
     return None
 
 
+def only_assumed(state: State) -> bool:
+    """Tell whether Home Assistant guesses, because the device never reports.
+
+    After "close" such a valve is "closed" at once, whatever it really did.
+    """
+    return bool(state.attributes.get("assumed_state"))
+
+
 def may_be_switched(hass: HomeAssistant, entity_id: str) -> bool:
     """Tell whether a device can be on the second tick list."""
     kind = kind_of(hass, entity_id)
@@ -179,8 +187,9 @@ def may_be_switched(hass: HomeAssistant, entity_id: str) -> bool:
 def offered(hass: HomeAssistant) -> dict[str, list[str]]:
     """Return every entity the app may see, by kind."""
     result: dict[str, list[str]] = {kind: [] for kind in KINDS}
-    for entity_id in hass.states.async_entity_ids():
-        if kind := kind_of(hass, entity_id):
+    for state in hass.states.async_all():
+        entity_id = state.entity_id
+        if not only_assumed(state) and (kind := kind_of(hass, entity_id)):
             result[kind].append(entity_id)
     for entity_ids in result.values():
         entity_ids.sort(key=lambda entity_id: label(hass, entity_id).casefold())
@@ -253,6 +262,8 @@ def _binary_value(kind: str, state: str) -> dict[str, Any] | None:
 def read(hass: HomeAssistant, state: State | None, kind: str) -> Reading:
     """Return what a device says, without anything the app did not ask for."""
     if state is None or state.state in (STATE_UNAVAILABLE, STATE_UNKNOWN):
+        return NOT_ANSWERING
+    if only_assumed(state):
         return NOT_ANSWERING
     attributes = state.attributes
     value: dict[str, Any] | None = None

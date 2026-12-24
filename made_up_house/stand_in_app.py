@@ -370,7 +370,8 @@ class StandInApp:
             raise Refusal(413, "too_large")
         if any(event["seq"] in self.bad_seqs for event in events):
             raise Refusal(400, "bad_message")
-        house.lost += body["lost"]
+        if any(event["seq"] > house.accepted_to for event in events):
+            house.lost += body["lost"]
         for event in events:
             if event["seq"] <= house.accepted_to:
                 continue

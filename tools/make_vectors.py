@@ -81,7 +81,12 @@ vectors = {
                 "home_assistant": "2026.12.3",
             },
         ),
-        request("alive", HOUSE, 2, {"waiting": 0, "oldest": None}),
+        request(
+            "alive",
+            HOUSE,
+            2,
+            {"waiting": 0, "oldest": None, "running_since": TIME - 60_000},
+        ),
         request(
             "events",
             HOUSE,
