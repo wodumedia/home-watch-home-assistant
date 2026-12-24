@@ -548,6 +548,11 @@ class Play:
         await self.ha.do(what, thing, _fields(pairs))
         return "Done"
 
+    def _record(self) -> Any:
+        """Return what the stand-in keeps of this house, also when connected by hand."""
+        self.house = self.ha.house() or self.house
+        return self.app.houses.get(self.house or "") if self.app else None
+
     async def _office(self, what: str, rest: list[str]) -> str:
         """Do what the office does. Only the stand-in lets us."""
         if self.app is None:
@@ -556,8 +561,8 @@ class Play:
             )
         if what == "code":
             return f"Address {self.wire.address}  code {self.app.make_code()}"
-        self.house = self.house or self.ha.house()
-        record = self.app.houses[self.house]
+        if (record := self._record()) is None:
+            raise ValueError("this house is not connected yet")
         if what == "end":
             if await self.app.press(record, "end") is None:
                 self.app.end(record)
@@ -607,8 +612,7 @@ class Play:
             for row in rows
         ]
         lines += ["", f"Internet: {self.wire.state}"]
-        record = self.app.houses.get(self.house or "") if self.app else None
-        if record:
+        if record := self._record():
             line = "open" if self.app.is_line_open(record) else "closed"
             late = sum(bool(event.get("late")) for event in record.events)
             lines += [
