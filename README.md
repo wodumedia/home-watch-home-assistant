@@ -80,10 +80,12 @@ It listens on your own computer only and does not look for real devices. For exa
 ```
 
 **The tests** cut the internet for 5 minutes, 2 hours, 3 days and 9 days, lose answers, set clocks wrong, restore old
-backups, fill the disk and send orders that are old, doubled, forged or not allowed:
+backups, fill the disk and send orders that are old, doubled, forged or not allowed. The second line plays with the real
+made-up house for two minutes:
 
 ```
 ./made-up-house test -n auto
+./tools/try-made-up-house.sh
 ```
 
 Something wrong? [Tell us](https://github.com/wodumedia/home-watch-home-assistant/issues). Please leave out names, addresses and codes. For a

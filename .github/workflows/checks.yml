@@ -48,5 +48,7 @@ jobs:
           .made-up-house/venv/bin/ruff format --check .
       - name: Everything that can go wrong
         run: ./made-up-house test -n auto -q
+      - name: The made-up house, for real
+        run: ./tools/try-made-up-house.sh
       - name: The examples in the contract, read by another language
         run: node tools/check-vectors.mjs

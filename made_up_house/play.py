@@ -33,6 +33,19 @@ PORT = 8124
 # Known to everybody. Home Assistant listens on this computer only.
 USER = {"name": "Test", "username": "test", "password": "made-up-house"}
 
+NETWORK = {
+    "server_host": ["127.0.0.1"],
+    "cors_allowed_origins": [],
+    "login_attempts_threshold": -1,
+    "ip_ban_enabled": True,
+    "ssl_profile": "intermediate_v6",
+    "ssl_peer_certificate_remote": False,
+    "use_x_frame_options": True,
+    "created_at": "2026-01-01T00:00:00+00:00",
+    "error": None,
+    "error_message": None,
+}
+
 CONFIGURATION = """\
 # Written by made_up_house/play.py. There is no default_config here on purpose:
 # it would look for real devices on the network.
@@ -41,9 +54,6 @@ homeassistant:
   unit_system: us_customary
   time_zone: America/New_York
   country: US
-http:
-  server_host: 127.0.0.1
-  server_port: {port}
 frontend:
 config:
 logbook:
@@ -190,9 +200,7 @@ class HomeAssistant:
     def prepare(self) -> None:
         """Write the settings and copy both integrations."""
         CONFIG.mkdir(parents=True, exist_ok=True)
-        (CONFIG / "configuration.yaml").write_text(
-            CONFIGURATION.format(port=self.port), encoding="utf-8"
-        )
+        (CONFIG / "configuration.yaml").write_text(CONFIGURATION, encoding="utf-8")
         target = CONFIG / "custom_components"
         shutil.rmtree(target, ignore_errors=True)
         for source in (
@@ -204,12 +212,22 @@ class HomeAssistant:
                 target / source.name,
                 ignore=shutil.ignore_patterns("__pycache__"),
             )
-        onboarding = CONFIG / ".storage" / "onboarding"
-        if not onboarding.exists():
-            onboarding.parent.mkdir(exist_ok=True)
+        kept = CONFIG / ".storage"
+        kept.mkdir(exist_ok=True)
+        # Written here and not in the settings: there it would be on trial for five
+        # minutes, and then Home Assistant would listen to the whole network.
+        network = {"stable": NETWORK | {"server_port": self.port}, "pending": None}
+        content = {
+            "version": 3,
+            "minor_version": 2,
+            "key": "http",
+            "data": network | {"yaml_migration_done": True},
+        }
+        (kept / "http").write_text(json.dumps(content), encoding="utf-8")
+        if not (kept / "onboarding").exists():
             done = ["core_config", "analytics", "integration"]
             content = {"version": 4, "key": "onboarding", "data": {"done": done}}
-            onboarding.write_text(json.dumps(content), encoding="utf-8")
+            (kept / "onboarding").write_text(json.dumps(content), encoding="utf-8")
 
     async def start(self) -> None:
         """Start it and sign in."""
@@ -489,6 +507,9 @@ class Play:
             words = await request.json()
             try:
                 return web.json_response({"text": await self.order(words)})
+            except aiohttp.ClientError:
+                text = f"Home Assistant does not answer. See {LOG}"
+                return web.json_response({"text": text, "wrong": True})
             except (IndexError, KeyError, TypeError, ValueError) as err:
                 text = f"That did not work: {err or type(err).__name__}"
                 return web.json_response({"text": text, "wrong": True})

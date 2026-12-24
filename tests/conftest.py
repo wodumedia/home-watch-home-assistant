@@ -46,6 +46,7 @@ class Stage:
         self.app = app
         self.freezer = freezer
         self.entry: ConfigEntry | None = None
+        self.writing: set[asyncio.Future[Any]] = set()
 
     @property
     def house(self) -> House:
@@ -181,8 +182,8 @@ class Stage:
         while quiet < 8:
             await self.breathe()
             running = self.entry and self.entry.state.name == "LOADED"
-            busy = running and self.house._wake.is_set()
-            now = (self.app.served, self.app.busy, busy)
+            busy = self.writing or (running and self.house._wake.is_set())
+            now = (self.app.served, self.app.busy, bool(busy))
             quiet = quiet + 1 if now == before and not busy and not self.app.busy else 0
             before = now
 
@@ -214,13 +215,26 @@ async def app() -> AsyncGenerator[StandInApp]:
 
 @pytest.fixture
 async def stage(
-    hass: HomeAssistant, app: StandInApp, freezer: FrozenDateTimeFactory
+    hass: HomeAssistant,
+    app: StandInApp,
+    freezer: FrozenDateTimeFactory,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> AsyncGenerator[Stage]:
     """Build the made-up house. The add-on is not connected yet."""
     hass.config.units = US_CUSTOMARY_SYSTEM
     assert await async_setup_component(hass, "made_up_house", {})
     await hass.async_block_till_done()
     stage = Stage(hass, app, freezer)
+    start_job = hass.async_add_executor_job
+
+    def watched(*args: Any) -> asyncio.Future[Any]:
+        """Remember what is being written: a slow disk is not silence."""
+        job = start_job(*args)
+        stage.writing.add(job)
+        job.add_done_callback(stage.writing.discard)
+        return job
+
+    monkeypatch.setattr(hass, "async_add_executor_job", watched)
     yield stage
     if stage.entry and stage.entry.state.name == "LOADED":
         await hass.config_entries.async_unload(stage.entry.entry_id)
